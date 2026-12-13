@@ -1,0 +1,2669 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>曾路 Steven Zeng — AI 产品经理 &amp; Agent 实践者</title>
+  <meta name="description" content="曾路 (Steven Zeng)，微软高级产品经理。13+ 年搜索、推荐与 AI 产品经验，聚焦 Microsoft 365 Copilot、AI 效果评估、AI Agent 与 Product Engineering。" />
+  <meta property="og:title" content="曾路 Steven Zeng — AI 产品经理 &amp; Agent 实践者" />
+  <meta property="og:description" content="智能会越来越便宜，判断和担当会越来越贵。13+ 年搜索、推荐、生成式 AI 与 Agent 实践者。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141413'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF9F6' font-family='Georgia, serif' font-size='28' font-weight='600'%3ESZ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* ==========================================================================
+   Steven Zeng (曾路) — Editorial Minimalist Personal Website
+   ========================================================================== */
+
+:root {
+  --bg: #faf9f6;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f2f0ea;
+  --bg-accent-soft: #eef3fc;
+  --bg-amber-soft: #fdf6e9;
+
+  --text-primary: #141413;
+  --text-secondary: #4d4c48;
+  --text-muted: #76746e;
+
+  --border: #e5e2da;
+  --border-strong: #d0ccc1;
+
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --amber: #b45309;
+  --green: #15803d;
+  --rose: #be123c;
+
+  --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.04);
+  --shadow-md: 0 8px 28px rgba(20, 20, 19, 0.06);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Newsreader", "Noto Serif SC", Georgia, "Songti SC", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --container-max: 1020px;
+  --header-height: 64px;
+}
+
+[data-theme="dark"] {
+  --bg: #0e1013;
+  --bg-elevated: #15181d;
+  --bg-subtle: #1c2027;
+  --bg-accent-soft: rgba(96, 165, 250, 0.12);
+  --bg-amber-soft: rgba(245, 158, 11, 0.12);
+
+  --text-primary: #f1f0ec;
+  --text-secondary: #b7b6b0;
+  --text-muted: #84837d;
+
+  --border: #262a33;
+  --border-strong: #373c48;
+
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --amber: #fbbf24;
+  --green: #4ade80;
+  --rose: #fb7185;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 20px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--text-primary);
+  color: var(--bg);
+  padding: 8px 14px;
+  border-radius: 6px;
+  z-index: 200;
+}
+.skip-link:focus {
+  left: 16px;
+  top: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.brand-monogram {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--text-primary);
+  color: var(--bg);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.02em;
+}
+
+.brand-name {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  font-size: 14px;
+  color: var(--text-secondary);
+  padding: 6px 11px;
+  border-radius: 8px;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-btn {
+  height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.control-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.lang-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+[data-theme="light"] .icon-sun { display: none; }
+[data-theme="dark"] .icon-moon { display: none; }
+
+.menu-btn {
+  display: none;
+}
+
+.mobile-drawer {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.mobile-drawer-inner {
+  padding: 12px 24px 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mobile-link {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding: 76px 0;
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+.section-bordered {
+  border-top: 1px solid var(--border);
+}
+
+.section-header {
+  max-width: 720px;
+  margin-bottom: 36px;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.5vw, 36px);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.section-lead {
+  margin: 12px 0 0;
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  padding-top: 64px;
+  padding-bottom: 68px;
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.avatar-wrap {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--border-strong), var(--bg-subtle));
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.hero-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent);
+}
+
+.hero-role {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.hero-headline {
+  margin: 0 0 18px;
+  max-width: 860px;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 5vw, 50px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.hero-subhead {
+  margin: 0 0 28px;
+  max-width: 720px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 38px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--text-primary);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-subtle);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.btn-ghost:hover {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+/* Career Arc Strip */
+.arc-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.arc-step {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.arc-period {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.arc-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.arc-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* Metrics */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.metric-item {
+  padding: 20px 16px 20px 0;
+}
+
+.metric-item + .metric-item {
+  padding-left: 20px;
+  border-left: 1px solid var(--border);
+}
+
+.metric-value {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.metric-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* ---------- About ---------- */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 36px;
+}
+
+.about-narrative p {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: 15.8px;
+  line-height: 1.85;
+}
+
+.about-narrative p:last-child {
+  margin-bottom: 0;
+}
+
+.about-quote-card {
+  position: relative;
+  padding: 28px 26px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.quote-mark {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 46px;
+  line-height: 0.8;
+  color: var(--accent);
+  opacity: 0.4;
+  margin-bottom: 8px;
+}
+
+.editorial-quote {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.48;
+  color: var(--text-primary);
+}
+
+.quote-caption {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.capabilities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.capability-card {
+  padding: 22px 22px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.capability-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.capability-index {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.capability-title {
+  margin: 0 0 8px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.capability-desc {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+}
+
+/* ---------- Experience Timeline ---------- */
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.role-card {
+  padding: 26px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease;
+}
+
+.role-card:hover {
+  border-color: var(--border-strong);
+}
+
+.role-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.role-company-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.role-company {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.role-badge {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg-accent-soft);
+  color: var(--accent);
+}
+
+.role-title {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.role-period {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  padding-top: 4px;
+}
+
+.role-summary {
+  margin: 0 0 14px;
+  font-size: 14.8px;
+  color: var(--text-secondary);
+  line-height: 1.72;
+}
+
+.role-highlights {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 9px;
+}
+
+.role-highlights li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14.2px;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
+
+.role-highlights li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.7;
+}
+
+.role-highlights strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.education-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 26px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.edu-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.edu-school {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.edu-degree {
+  margin: 3px 0 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.edu-period {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ---------- Thinking & Interactive Keynote ---------- */
+
+.featured-essay {
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 24px;
+}
+
+.essay-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tag-accent {
+  background: var(--bg-accent-soft);
+  color: var(--accent);
+}
+
+.tag-amber {
+  background: var(--bg-amber-soft);
+  color: var(--amber);
+}
+
+.mono-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.essay-title {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 3vw, 29px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.essay-thesis {
+  margin: 0 0 24px;
+  font-size: 15.5px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+
+.tab-btn {
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.tab-btn[aria-selected="true"] {
+  background: var(--text-primary);
+  color: var(--bg);
+  border-color: var(--text-primary);
+}
+
+.tab-intro {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.contrast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contrast-box {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.contrast-box.is-cheap {
+  border-top: 3px solid var(--text-muted);
+}
+
+.contrast-box.is-valuable {
+  border-top: 3px solid var(--accent);
+}
+
+.contrast-box.is-short {
+  border-top: 3px solid var(--rose);
+}
+
+.contrast-box.is-long {
+  border-top: 3px solid var(--green);
+}
+
+.contrast-heading {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.contrast-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.contrast-list li {
+  font-size: 13.8px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.contrast-list strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pillar-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.pillar-num {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.pillar-title {
+  margin: 0 0 6px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pillar-desc {
+  margin: 0;
+  font-size: 13.8px;
+  color: var(--text-secondary);
+  line-height: 1.62;
+}
+
+.modes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mode-card {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.mode-stage {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 5px;
+}
+
+.mode-name {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.mode-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.habits-strip {
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.habits-strip strong {
+  color: var(--text-primary);
+}
+
+.tab-footnote {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* Secondary Thought Notes */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.note-card {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.note-card h4 {
+  margin: 10px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--text-primary);
+}
+
+.note-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.72;
+}
+
+/* ---------- Projects ---------- */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 26px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.project-kind {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent);
+}
+
+.project-status {
+  font-size: 11.5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+.project-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.project-desc {
+  margin: 0 0 18px;
+  font-size: 14.2px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ---------- Beyond Work ---------- */
+
+.beyond-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.beyond-card {
+  padding: 22px 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.beyond-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.beyond-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.beyond-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
+
+/* ---------- Contact ---------- */
+
+.section-contact {
+  padding-bottom: 92px;
+}
+
+.contact-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 32px;
+  padding: 36px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-lead {
+  margin: 12px 0 22px;
+  font-size: 15.2px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.topics-label {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.topics-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+}
+
+.topics-list li {
+  font-size: 14px;
+  color: var(--text-secondary);
+  padding-left: 16px;
+  position: relative;
+}
+
+.topics-list li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.contact-actions-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.contact-link-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.contact-item:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.contact-item-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.contact-item-value {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.contact-action-pill {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.contact-action-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.contact-location {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.footer-copy {
+  margin: 0;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-top {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.back-top:hover {
+  color: var(--text-primary);
+}
+
+/* ---------- Toast ---------- */
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 32px);
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: var(--text-primary);
+  color: var(--bg);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  z-index: 300;
+}
+
+/* ---------- Reveal Animation ---------- */
+
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .site-nav {
+    display: none;
+  }
+  .menu-btn {
+    display: inline-flex;
+  }
+  .arc-strip,
+  .about-layout,
+  .capabilities-grid,
+  .contrast-grid,
+  .pillars-grid,
+  .notes-grid,
+  .projects-grid,
+  .beyond-grid,
+  .contact-card {
+    grid-template-columns: 1fr;
+  }
+  .modes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metric-item {
+    padding: 16px 12px 16px 0;
+  }
+  .metric-item + .metric-item {
+    border-left: none;
+    padding-left: 0;
+  }
+  .metric-item:nth-child(even) {
+    padding-left: 16px;
+    border-left: 1px solid var(--border);
+  }
+  .metric-item:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 560px) {
+  .section {
+    padding: 56px 0;
+  }
+  .hero {
+    padding-top: 44px;
+  }
+  .featured-essay,
+  .role-card,
+  .contact-card {
+    padding: 22px 20px;
+  }
+  .role-card-head {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .modes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Print Styles ---------- */
+
+@media print {
+  .site-header,
+  .hero-cta,
+  .tab-bar,
+  .toast,
+  .back-top {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+/* ---------- Zero-JS Progressive Tabs ---------- */
+.tab-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tab-panel-item {
+  display: none;
+}
+
+#tab-radio-0:checked ~ .tab-bar label[for="tab-radio-0"],
+#tab-radio-1:checked ~ .tab-bar label[for="tab-radio-1"],
+#tab-radio-2:checked ~ .tab-bar label[for="tab-radio-2"],
+#tab-radio-3:checked ~ .tab-bar label[for="tab-radio-3"] {
+  background: var(--text-primary);
+  color: var(--bg);
+  border-color: var(--text-primary);
+}
+
+#tab-radio-0:checked ~ .tab-panels .tab-panel-item[data-panel-idx="0"],
+#tab-radio-1:checked ~ .tab-panels .tab-panel-item[data-panel-idx="1"],
+#tab-radio-2:checked ~ .tab-panels .tab-panel-item[data-panel-idx="2"],
+#tab-radio-3:checked ~ .tab-panels .tab-panel-item[data-panel-idx="3"] {
+  display: block;
+}
+
+  </style>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('sz-theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Steven Zeng Home">
+        <span class="brand-monogram">SZ</span>
+        <span class="brand-name" data-i18n="brandName">曾路 · Steven Zeng</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link" data-section="about" data-i18n="nav.about">关于</a>
+        <a href="#experience" class="nav-link" data-section="experience" data-i18n="nav.experience">经历</a>
+        <a href="#thinking" class="nav-link" data-section="thinking" data-i18n="nav.thinking">观点</a>
+        <a href="#projects" class="nav-link" data-section="projects" data-i18n="nav.projects">作品</a>
+        <a href="#beyond" class="nav-link" data-section="beyond" data-i18n="nav.beyond">视野</a>
+        <a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact">联系</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="control-btn lang-btn" id="lang-toggle" aria-label="Switch Language">
+          <span class="lang-label" id="lang-label">EN</span>
+        </button>
+        <button type="button" class="control-btn theme-btn" id="theme-toggle" aria-label="Toggle Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" class="control-btn menu-btn" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#about" class="mobile-link" data-i18n="nav.about">关于</a>
+        <a href="#experience" class="mobile-link" data-i18n="nav.experience">经历</a>
+        <a href="#thinking" class="mobile-link" data-i18n="nav.thinking">观点</a>
+        <a href="#projects" class="mobile-link" data-i18n="nav.projects">作品</a>
+        <a href="#beyond" class="mobile-link" data-i18n="nav.beyond">视野</a>
+        <a href="#contact" class="mobile-link" data-i18n="nav.contact">联系</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="top">
+      <div class="container">
+        <div class="hero-top reveal">
+          <div class="avatar-wrap">
+            <img src="data:image/jpeg;base64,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" alt="Steven Zeng (曾路)" class="avatar-img" width="84" height="84" />
+          </div>
+          <div class="hero-identity">
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.status">中国·苏州 · 微软高级产品经理</span>
+            </div>
+            <p class="hero-role" data-i18n="hero.role">Microsoft 365 Copilot · 搜索推荐 · AI 效果评估 · Agent 实践者</p>
+          </div>
+        </div>
+
+        <h1 class="hero-headline reveal" data-i18n="hero.headline">在搜索、大模型与 AI Agent 的交汇处，构建高确定性的智能产品。</h1>
+        <p class="hero-subhead reveal" data-i18n="hero.subhead">我是曾路（Steven Zeng），拥有 13+ 年互联网与 AI 产品管理经验，先后任职于 360、美团、华为与微软。目前在 Microsoft 365 Copilot 团队负责核心 AI 能力与效果评估；工作之外，我也在一线重度实践 AI Agent 与 Product Engineering，探索当智能不再稀缺时，产品经理的能力演进。</p>
+
+        <div class="hero-cta reveal">
+          <a href="#thinking" class="btn btn-primary" data-i18n="hero.ctaPrimary">阅读核心观点</a>
+          <a href="#experience" class="btn btn-secondary" data-i18n="hero.ctaSecondary">查看职业演进</a>
+          <a href="#contact" class="btn btn-ghost" data-i18n="hero.ctaContact">联系与交流</a>
+        </div>
+
+        <div class="arc-strip reveal" id="arc-strip" aria-label="Career Evolution"><div class="arc-step"><span class="arc-period">2013 – 2020</span><h3 class="arc-title">搜索与推荐基建</h3><p class="arc-desc">在 360 搜索与美团买菜，深耕垂类搜索、排序策略、生态商业化与 0→1 搜推团队建设。</p></div><div class="arc-step"><span class="arc-period">2020 – 2025</span><h3 class="arc-title">AI 搜索与大模型产品</h3><p class="arc-desc">在华为 Petal Search 与微软 Bing / M365 Copilot，推进国际化搜索、生成式搜索、模型优化与深度研究。</p></div><div class="arc-step"><span class="arc-period">2026 – NOW</span><h3 class="arc-title">AI 评估与 Agent 工程</h3><p class="arc-desc">聚焦企业级 AI 质量评估，并亲手构建自动化 Agent 与可复用 Skills，探索产品经理向 Product Engineer 演进。</p></div></div>
+
+        <div class="metrics-grid reveal" id="metrics-grid"><div class="metric-item"><div class="metric-value">13+ 年</div><div class="metric-label">搜索、推荐与 AI 产品管理经验</div></div><div class="metric-item"><div class="metric-value">4 家大厂</div><div class="metric-label">微软 · 华为 · 美团 · 360</div></div><div class="metric-item"><div class="metric-value">4 国团队</div><div class="metric-label">跨国产品团队搭建与协作经验</div></div><div class="metric-item"><div class="metric-value">英语 × CS</div><div class="metric-label">英专八级（TEM-8）+ 计算机辅修</div></div></div>
+      </div>
+    </section>
+
+    <section class="section section-bordered" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker" data-i18n="about.kicker">01 / ABOUT</span>
+          <h2 class="section-title" data-i18n="about.title">人文理解人，技术解决事</h2>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-narrative reveal" id="about-narrative"><p>我毕业于吉林大学英语系并辅修计算机科学。这种“语言与人文 × 计算机与系统”的交叉背景，让我过去十三年一直着迷于同一件事：<strong>如何让复杂的信息系统和智能模型，真正理解人的意图并交付可验证的价值。</strong></p><p>从 PC 时代的综合搜索与垂类 OneBox，到生鲜零售的供需匹配与推荐系统，再到海外智能手机搜索引擎，以及如今微软的生成式搜索与 Microsoft 365 Copilot，我经历过信息获取范式的三轮迁徙。</p><p>进入 Agentic AI 时代后，我不再满足于只写需求文档。我开始在真实工作流和个人生活中亲手打造 Agent、编写可复用 Skills、设计自动化评测与校验链路——把产品判断力、品味与验收标准沉淀为可执行的系统。</p></div>
+          <aside class="about-quote-card reveal">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote class="editorial-quote" data-i18n="about.pullQuote">智能会越来越便宜，判断和担当会越来越贵。</blockquote>
+            <p class="quote-caption" data-i18n="about.pullQuoteNote">—— 摘自 2026 年 12 月分享《当智能不再稀缺：Agentic AI 时代，什么会变得更贵？》</p>
+          </aside>
+        </div>
+
+        <div class="capabilities-grid" id="capabilities-grid"><div class="capability-card reveal"><span class="capability-index">01</span><h3 class="capability-title">AI 产品战略与大模型应用</h3><p class="capability-desc">覆盖推理与语言理解、模型微调策略、深度研究能力规划，以及企业级 AI 产品的增长与落地。</p><div class="chip-row"><span class="chip">M365 Copilot</span><span class="chip">LLM Fine-Tuning</span><span class="chip">Deep Research</span><span class="chip">Generative Search</span></div></div><div class="capability-card reveal"><span class="capability-index">02</span><h3 class="capability-title">AI 效果评估与质量闭环</h3><p class="capability-desc">擅长搭建科学的人工与自动化评测体系（如多评委 HERO 框架），通过 A/B 实验与反馈闭环持续驱动模型和排序迭代。</p><div class="chip-row"><span class="chip">AI Evaluation</span><span class="chip">HERO Framework</span><span class="chip">A/B Testing</span><span class="chip">Quality Loops</span></div></div><div class="capability-card reveal"><span class="capability-index">03</span><h3 class="capability-title">搜索与推荐全链路策略</h3><p class="capability-desc">精通意图理解、召回触发、相关性排序、垂类卡片（OneBox）设计与商业化，兼具消费级与国际化产品视野。</p><div class="chip-row"><span class="chip">Search Ranking</span><span class="chip">RecSys</span><span class="chip">OneBox</span><span class="chip">Global Marketplace</span></div></div><div class="capability-card reveal"><span class="capability-index">04</span><h3 class="capability-title">AI Agent 与 Product Engineering</h3><p class="capability-desc">将重复性工作抽象为确定性的 Agent 工作流与 Skill 规范，探索从 Author 到 Orchestrator 的新型人机协作范式。</p><div class="chip-row"><span class="chip">Agent Workflows</span><span class="chip">Skills / Harness</span><span class="chip">Verification</span><span class="chip">Product Engineering</span></div></div></div>
+      </div>
+    </section>
+
+    <section class="section section-bordered" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker" data-i18n="experience.kicker">02 / EXPERIENCE</span>
+          <h2 class="section-title" data-i18n="experience.title">十三年产品演进轨迹</h2>
+          <p class="section-lead" data-i18n="experience.lead">从传统搜索到生成式 AI 与 Agent 系统，核心不变的是对用户意图、评测标准与商业本质的追问。</p>
+        </div>
+
+        <div class="timeline" id="timeline"><article class="role-card reveal"><div class="role-card-head"><div><div class="role-company-row"><h3 class="role-company">Microsoft（微软）</h3><span class="role-badge">现任</span></div><p class="role-title">Senior Product Manager · Microsoft 365 Copilot &amp; Bing</p></div><span class="role-period">2022 – 至今</span></div><p class="role-summary">先后参与 Bing 生成式搜索创新与 Microsoft 365 Copilot 核心 AI 能力建设，并与中美跨时区研发、算法及数据科学团队深度协作。</p><ul class="role-highlights"><li><strong>核心 AI 能力与语言理解：</strong> 推进上下文理解、推理表现与多语言响应质量优化，与研发及研究团队协作交付高参与度的企业级 AI 体验。</li><li><strong>模型微调与深度研究：</strong> 制定面向场景的模型优化与评测策略，参与深度研究（Deep Research）等复杂信息综合能力建设。</li><li><strong>AI 效果评估体系：</strong> 聚焦 AI 产品质量评估、指标体系与评测工具演进，推动从“能生成”走向“可验证、高可靠”。</li><li><strong>Bing 生成式搜索：</strong> 主导大模型驱动的搜索体验打磨，协调排序、答案综合、时延与可用性迭代。</li></ul></article><article class="role-card reveal"><div class="role-card-head"><div><div class="role-company-row"><h3 class="role-company">Huawei · Petal Search（华为）</h3><span class="role-badge">国际化</span></div><p class="role-title">Senior Product Manager</p></div><span class="role-period">2020 – 2022</span></div><p class="role-summary">从零搭建并管理跨 4 个国家的 10 人国际化产品团队，负责面向全球华为手机用户的购物搜索与垂类卡片体验。</p><ul class="role-highlights"><li><strong>购物垂类与留存增长：</strong> 深入对标 Amazon、Shopee、Google、Bing 等本地竞品，重构首页、搜索框与商品详情页，实现用户留存提升 55%。</li><li><strong>生态流量与商业变现：</strong> 将购物卡片拓展至华为智慧助手、日历、视频等多端入口，带来 5 倍流量增长与 2 倍收入增长。</li><li><strong>HERO 搜索质量评估体系：</strong> 建立 Exact / Similar / Complement / Irrelevant 四级人工评测与多评委机制，减少抽样偏差并反哺排序模型训练，结合 A/B 实验推动转化率（CVR）提升 30%。</li></ul></article><article class="role-card reveal"><div class="role-card-head"><div><div class="role-company-row"><h3 class="role-company">Meituan · Online Grocery（美团买菜）</h3><span class="role-badge">0 → 1 建队</span></div><p class="role-title">Senior Product Manager</p></div><span class="role-period">2017 – 2020</span></div><p class="role-summary">从 0 到 1 组建搜索与推荐产品团队（搜索 3 人、推荐 4 人），支撑生鲜即时零售业务的高速增长。</p><ul class="role-highlights"><li><strong>核心体验与场景创新：</strong> 负责搜索结果页、智能列表与活动页设计；引入“菜谱推荐”场景，带动用户留存提升 80%。</li><li><strong>流量与供需闭环：</strong> 协同美团主 App 入口实现 DAU 增长 200%；系统分析“无结果搜索”并联动采购补品，拉动 GMV 增长 15%。</li><li><strong>算法协同与评测机制：</strong> 建立月度搜索评测机制，与算法团队合作将搜索转化率从 15% 提升至 35%，推荐转化率从 6% 提升至 11%。</li></ul></article><article class="role-card reveal"><div class="role-card-head"><div><div class="role-company-row"><h3 class="role-company">360 · Search（360 搜索）</h3><span class="role-badge">搜索起步</span></div><p class="role-title">Product Manager</p></div><span class="role-period">2013 – 2017</span></div><p class="role-summary">负责财经、汽车、医疗等核心垂类 OneBox 的战略规划、生态合作与商业化落地。</p><ul class="role-highlights"><li><strong>垂类生态扩张：</strong> 制定各垂类市场分析与合作路线图，接入 100+ 生态合作伙伴数据，落地 200+ 结构化 OneBox，使核心搜索体验达到行业第一梯队水准。</li><li><strong>流量商业化：</strong> 协同商业化团队完成垂类卡片变现闭环，实现年收入 2 亿元人民币。</li></ul></article></div>
+
+        <div class="education-card reveal" id="education-card"><div><span class="edu-label">EDUCATION · 教育背景</span><h3 class="edu-school">吉林大学（Jilin University）</h3><p class="edu-degree">英语专业学士（英语专业八级 TEM-8）· 辅修计算机科学</p></div><span class="edu-period">2009 – 2013</span></div>
+      </div>
+    </section>
+
+    <section class="section section-bordered" id="thinking">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker" data-i18n="thinking.kicker">03 / THINKING &amp; TALKS</span>
+          <h2 class="section-title" data-i18n="thinking.title">核心思考与公开观点</h2>
+          <p class="section-lead" data-i18n="thinking.lead">把一线构建 AI 产品与亲手搭建 Agent 的经验，提炼为可迁移的底层判断框架。</p>
+        </div>
+
+        <article class="featured-essay reveal">
+          <div class="essay-header">
+            <div class="essay-meta">
+              <span class="tag tag-accent" data-i18n="thinking.featured.badge">代表分享 · Keynote Framework</span>
+              <span class="mono-meta" data-i18n="thinking.featured.date">2026.12</span>
+            </div>
+            <h3 class="essay-title" data-i18n="thinking.featured.title">当智能不再稀缺：Agentic AI 时代，什么会变得更贵？</h3>
+            <p class="essay-thesis" data-i18n="thinking.featured.thesis">同等水平的 AI 使用成本正在以惊人速度通缩。经济学告诉我们：当一样资源从稀缺走向充裕，价值不会消失，而是会迁移到与它互补、却依然稀缺的环节。</p>
+          </div>
+
+          <input class="tab-radio" type="radio" name="thinking-tab" id="tab-radio-0" checked /><input class="tab-radio" type="radio" name="thinking-tab" id="tab-radio-1" /><input class="tab-radio" type="radio" name="thinking-tab" id="tab-radio-2" /><input class="tab-radio" type="radio" name="thinking-tab" id="tab-radio-3" />
+          <div class="tab-bar" id="thinking-tabs" role="tablist" aria-label="Keynote Frameworks"><label class="tab-btn" for="tab-radio-0" data-tab-idx="0">01 智能通缩与互补品</label><label class="tab-btn" for="tab-radio-1" data-tab-idx="1">02 人的四种核心价值</label><label class="tab-btn" for="tab-radio-2" data-tab-idx="2">03 成为 Agent 的经理</label><label class="tab-btn" for="tab-radio-3" data-tab-idx="3">04 给自己的资产配置</label></div>
+          <div class="tab-panels" id="thinking-panels"><div class="tab-panel-item" data-panel-idx="0"><p class="tab-intro">PC 硬件变便宜之后，最值钱的变成了软件；当“执行型脑力”变便宜之后，真正涨价的是 AI 给不了、也替不了的互补品。</p><div class="contrast-grid"><div class="contrast-box is-cheap"><h4 class="contrast-heading">正在变便宜 · 执行型脑力</h4><ul class="contrast-list"><li><strong>信息检索与总结：</strong> 查资料、读长文、整理会议纪要</li><li><strong>初稿与常规代码：</strong> 写文档初稿、写常规脚本与原型代码</li><li><strong>分析与出图：</strong> 常规数据计算、画图表、基础竞品整理</li><li><strong>规则化流程：</strong> 翻译、排版、格式转换与重复性信息搬运</li></ul></div><div class="contrast-box is-valuable"><h4 class="contrast-heading">正在变贵 · 稀缺互补品</h4><ul class="contrast-list"><li><strong>问对问题：</strong> 选项无穷时，方向比速度更稀缺</li><li><strong>判断与品味：</strong> 敢于取舍、敢砍需求、敢说“不”</li><li><strong>验收与理解：</strong> 能生成不等于正确，证明不等于理解</li><li><strong>责任与信任：</strong> 总得有人为结果签字，人最终被信任说服</li><li><strong>私有语境与现场：</strong> 公开信息免费后，一线经验与独有数据更值钱</li></ul></div></div></div><div class="tab-panel-item" data-panel-idx="1"><p class="tab-intro">在“O 形环效应”下，链条里的质量是相乘的：AI 把其他环节做到 99 分，最难自动化的那一环价值反而被成倍放大。</p><div class="pillars-grid"><div class="pillar-card"><span class="pillar-num">01 / DIRECTION</span><h4 class="pillar-title">定方向（Direction）</h4><p class="pillar-desc">AI 不会自己“想要”什么。选题比解题值钱——清单由人来挑，AI 负责高速攻克。</p></div><div class="pillar-card"><span class="pillar-num">02 / STANDARDS</span><h4 class="pillar-title">定标准（Standards &amp; Taste）</h4><p class="pillar-desc">大模型天然收敛到统计均值（Artificial Hivemind）。什么叫“好”、什么叫“与众不同”，只能由人的标准和品味定义。</p></div><div class="pillar-card"><span class="pillar-num">03 / VERIFICATION</span><h4 class="pillar-title">做验收（Verification）</h4><p class="pillar-desc">生成 ≠ 正确。存在“验收悖论”：如果完全脱离一线，就会失去分辨好坏的眼睛——必须保留一块亲手干的活。</p></div><div class="pillar-card"><span class="pillar-num">04 / OWNERSHIP</span><h4 class="pillar-title">担责任（Ownership）</h4><p class="pillar-desc">计算机永远无法被追责，所以管理决策与最终结果永远需要真实的人来签字、担当与兑现信用。</p></div></div></div><div class="tab-panel-item" data-panel-idx="2"><p class="tab-intro">像机长使用 Autopilot 一样与 AI 协作：航线你定，关键决策你做。人机协作正在沿四个阶段演进，为不同任务匹配合适模式，而非盲目全自动。</p><div class="modes-grid"><div class="mode-card"><span class="mode-stage">STAGE 01</span><h4 class="mode-name">作者 Author</h4><p class="mode-desc">自己主导执行，AI 逐句或逐段提供辅助。</p></div><div class="mode-card"><span class="mode-stage">STAGE 02</span><h4 class="mode-name">编辑 Editor</h4><p class="mode-desc">AI 产出初稿，人负责审校、修改与把关。</p></div><div class="mode-card"><span class="mode-stage">STAGE 03</span><h4 class="mode-name">导演 Director</h4><p class="mode-desc">写清 Spec 与标准，将完整任务委托给专用 Agent。</p></div><div class="mode-card"><span class="mode-stage">STAGE 04</span><h4 class="mode-name">指挥 Orchestrator</h4><p class="mode-desc">设计多 Agent 并行系统，人聚焦架构与例外处理。</p></div></div><div class="habits-strip"><strong>Agent 经理的六件事：</strong> 定目标（明确完成标准） · 选对 Agent（平衡速度与能力） · 给足上下文（意图清晰） · 设边界（草稿与审批隔离） · 做验收（核对事实与跑 Evals） · 沉淀复用（把经验写成 Skill 与 Harness）。</div></div><div class="tab-panel-item" data-panel-idx="3"><p class="tab-intro">当智能持续通缩，每个人都可以从“能力、时间、资本”三个维度重新调仓：少押注正在贬值的，多持有越来越稀缺的。</p><div class="contrast-grid"><div class="contrast-box is-short"><h4 class="contrast-heading">做空（Short）· 正在贬值</h4><ul class="contrast-list"><li><strong>刷题式答题能力：</strong> 信息给全、答案唯一、可自动判分的任务正是 AI 的绝对主场</li><li><strong>搬运型执行：</strong> 机械搬数据、套模板、写平庸初稿</li><li><strong>单一工具操作技巧：</strong> 具体软件按钮的半衰期正在以月计算</li><li><strong>单一劳动收入依赖：</strong> 纯靠“人脑稀缺”定价的结构正在被改写</li></ul></div><div class="contrast-box is-long"><h4 class="contrast-heading">做多（Long）· 长期增值</h4><ul class="contrast-list"><li><strong>① 身体：</strong> 健康长寿是 AI 医学爆发的“认购权”，前提是健康地活到行权那天</li><li><strong>② 头脑：</strong> 强化提问力、跨学科审美与严格的验收判断力</li><li><strong>③ 英语：</strong> 直连全球一手信息源，消除认知与技术时差</li><li><strong>④ 心态：</strong> 追底层能力，不追表面工具焦虑</li><li><strong>⑤ 资本：</strong> 理性配置，持有 AI 时代的优质生产资料</li></ul></div></div><p class="tab-footnote">注：“做空 / 做多”为个人成长视角下的经济学比喻，不构成任何投资建议。</p></div></div>
+        </article>
+
+        <div class="notes-grid" id="notes-grid"><article class="note-card reveal"><span class="tag tag-amber">搜索与评测方法论</span><h4>从搜索相关性到大模型 Eval：不变的底层定律</h4><p>十年前做搜索，我们用 SBS 和人工标注衡量召回与排序；今天做大模型与 Agent，评估体系依然是产品进步的发动机。定义清楚“什么是好答案”，比盲目堆砌功能重要十倍。</p></article><article class="note-card reveal"><span class="tag tag-amber">零售与商业观察</span><h4>“多快好省”背后的第一性原理</h4><p>在生鲜零售从 0 到 1 的实战中，最深的体会是：需求侧的“多、好、省”往往先于“快”，而运营侧的降本增效决定了业态生死。产品策略必须扎根在真实供需与单位经济模型里。</p></article></div>
+      </div>
+    </section>
+
+    <section class="section section-bordered" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker" data-i18n="projects.kicker">04 / PROJECTS &amp; EXPERIMENTS</span>
+          <h2 class="section-title" data-i18n="projects.title">一线动手打造的个人作品</h2>
+          <p class="section-lead" data-i18n="projects.lead">我相信“会验收的眼睛靠亲手干保住”。除了日常产品工作，我持续用代码和 Agent 解决自己真实的信息、研究与效率问题。</p>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"><article class="project-card reveal"><div><div class="project-top"><span class="project-kind">Chrome Extension · Manifest V3</span><span class="project-status">个人自用迭代中</span></div><h3 class="project-title">Feed 净化器（Feed Purifier v2.1）</h3><p class="project-desc">面向知乎、小红书与脉脉的高纯度信息流过滤插件。自动拦截娱乐八卦、情绪对立与低质水帖，精准保留哲学、经济、历史、地理、AI、美股、科技职场与实用旅行内容，守护注意力主权。</p></div><div class="chip-row"><span class="chip">JavaScript</span><span class="chip">Chrome MV3</span><span class="chip">Rule Engine</span><span class="chip">Information Diet</span></div></article><article class="project-card reveal"><div><div class="project-top"><span class="project-kind">Autonomous AI Workflow</span><span class="project-status">自动化运行</span></div><h3 class="project-title">美股每日情报与独立投研 Agent</h3><p class="project-desc">融合行情数据抓取、多源 RSS/视频信号聚合与确定性校验脚本的每日晨报系统。坚持“可证伪假设”与底层事实核验，把原本耗时数小时的跨源研读压缩为高信噪比决策简报。</p></div><div class="chip-row"><span class="chip">Python</span><span class="chip">AI Agent</span><span class="chip">Data Validation</span><span class="chip">Equity Research</span></div></article><article class="project-card reveal"><div><div class="project-top"><span class="project-kind">Product Engineering Practice</span><span class="project-status">持续沉淀</span></div><h3 class="project-title">PM 自动化工作流与 Skills 工具箱</h3><p class="project-desc">围绕产品经理高频场景（信息分诊、数据周报生成、文档解析、深度调研）构建模块化 Skill 体系，用确定性脚本负责数据核验与排版，用大模型负责推理与综合，大幅降低重复劳动。</p></div><div class="chip-row"><span class="chip">Agent Skills</span><span class="chip">Deterministic QA</span><span class="chip">Workflow Automation</span><span class="chip">Prompt Engineering</span></div></article><article class="project-card reveal"><div><div class="project-top"><span class="project-kind">Domain Playbook · 100+ Slides</span><span class="project-status">系统总结</span></div><h3 class="project-title">《搜索与推荐策略实战方法论》</h3><p class="project-desc">横跨综合搜索、生鲜电商与国际化搜索引擎的系统性复盘，涵盖 OneBox 垂类生态、意图触发、排序特征、HERO 评测闭环以及新零售业态演进思考。</p></div><div class="chip-row"><span class="chip">Search Strategy</span><span class="chip">RecSys</span><span class="chip">HERO Eval</span><span class="chip">Product Architecture</span></div></article></div>
+      </div>
+    </section>
+
+    <section class="section section-bordered" id="beyond">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker" data-i18n="beyond.kicker">05 / BEYOND WORK</span>
+          <h2 class="section-title" data-i18n="beyond.title">工作之外的兴趣地图</h2>
+          <p class="section-lead" data-i18n="beyond.lead">计算机只是工具，对人、历史、经济与世界运转规律的理解，才是做好产品的灵魂。</p>
+        </div>
+
+        <div class="beyond-grid" id="beyond-grid"><article class="beyond-card reveal"><span class="beyond-icon">01</span><h3 class="beyond-title">全球科技与美股研究</h3><p class="beyond-desc">长期跟踪 AI 基础设施、半导体产业链与互联网平台商业模式，用财报分析与第一性原理审视技术浪潮如何兑现为商业价值。</p></article><article class="beyond-card reveal"><span class="beyond-icon">02</span><h3 class="beyond-title">历史、哲学与人文地理</h3><p class="beyond-desc">偏爱近代史、经济史、哲学与地缘地理阅读。在长周期的历史尺度里观察技术变迁，往往能过滤掉当下的短期噪音。</p></article><article class="beyond-card reveal"><span class="beyond-icon">03</span><h3 class="beyond-title">高信噪比的信息洁癖</h3><p class="beyond-desc">坚持中英双语一手信息获取，警惕算法茧房与情绪化内容，甚至专门写浏览器插件来净化日常阅读环境。</p></article><article class="beyond-card reveal"><span class="beyond-icon">04</span><h3 class="beyond-title">跨文化视野与理性旅行</h3><p class="beyond-desc">带过跨 4 国的国际化团队，喜欢结合历史地理做扎实攻略，去不同城市和文化现场亲眼观察真实世界。</p></article></div>
+      </div>
+    </section>
+
+    <section class="section section-bordered section-contact" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-main">
+            <span class="section-kicker" data-i18n="contact.kicker">06 / CONTACT</span>
+            <h2 class="section-title" data-i18n="contact.title">欢迎同频交流</h2>
+            <p class="contact-lead" data-i18n="contact.lead">如果你对 AI 产品、大模型评估、Agent 落地实践，或者搜索推荐与科技趋势有共鸣，欢迎随时来信。真诚的思考碰撞永远值得花时间。</p>
+
+            <div class="topics-wrap">
+              <p class="topics-label" data-i18n="contact.topicsLabel">乐于探讨的话题</p>
+              <ul class="topics-list" id="topics-list"><li>AI 产品管理、大模型落地与效果评估体系</li><li>AI Agent 工作流、Skills 沉淀与 Product Engineering 实战</li><li>搜索、推荐与跨国互联网产品策略</li><li>行业分享、团队提效交流与长期主义科技观察</li></ul>
+            </div>
+          </div>
+
+          <div class="contact-actions-col">
+            <div class="contact-link-group" id="contact-links"><div class="contact-item"><a href="mailto:steven203011@hotmail.com"><span class="contact-item-label">Personal Email</span><span class="contact-item-value">steven203011@hotmail.com</span></a><button type="button" class="contact-action-pill" id="copy-email-btn">复制邮箱</button></div><a class="contact-item" href="https://github.com/steven203011" target="_blank" rel="noopener noreferrer"><span><span class="contact-item-label">GitHub</span><span class="contact-item-value">github.com/steven203011</span></span><span class="contact-action-pill">访问主页 ↗</span></a></div>
+            <p class="contact-location" data-i18n="contact.location">常驻中国 · 苏州 ｜ 可用中文 / English 交流</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-i18n="footer.copy">© 2026 曾路 (Steven Zeng). All rights reserved.</p>
+      <div class="footer-right">
+        <span class="footer-tagline" data-i18n="footer.tagline">Search → AI Products → AI Agents</span>
+        <a href="#top" class="back-top" data-i18n="footer.backTop">回到顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+/* ==========================================================================
+   Site Content — Edit this single file to update Chinese or English copy
+   ========================================================================== */
+
+window.SITE_CONTENT = {
+  contactConfig: {
+    email: "steven203011@hotmail.com",
+    githubUrl: "https://github.com/steven203011",
+    githubHandle: "github.com/steven203011"
+    // Optional: uncomment and add your public links anytime
+    // linkedinUrl: "https://www.linkedin.com/in/your-handle",
+    // xUrl: "https://x.com/your-handle"
+  },
+
+  zh: {
+    pageTitle: "曾路 Steven Zeng — AI 产品经理 & Agent 实践者",
+    brandName: "曾路 · Steven Zeng",
+    nav: {
+      about: "关于",
+      experience: "经历",
+      thinking: "观点",
+      projects: "作品",
+      beyond: "视野",
+      contact: "联系"
+    },
+    hero: {
+      status: "中国·苏州 · 微软高级产品经理",
+      role: "Microsoft 365 Copilot · 搜索推荐 · AI 效果评估 · Agent 实践者",
+      headline: "在搜索、大模型与 AI Agent 的交汇处，构建高确定性的智能产品。",
+      subhead:
+        "我是曾路（Steven Zeng），拥有 13+ 年互联网与 AI 产品管理经验，先后任职于 360、美团、华为与微软。目前在 Microsoft 365 Copilot 团队负责核心 AI 能力与效果评估；工作之外，我也在一线重度实践 AI Agent 与 Product Engineering，探索当智能不再稀缺时，产品经理的能力演进。",
+      ctaPrimary: "阅读核心观点",
+      ctaSecondary: "查看职业演进",
+      ctaContact: "联系与交流"
+    },
+    arc: [
+      {
+        period: "2013 – 2020",
+        title: "搜索与推荐基建",
+        desc: "在 360 搜索与美团买菜，深耕垂类搜索、排序策略、生态商业化与 0→1 搜推团队建设。"
+      },
+      {
+        period: "2020 – 2025",
+        title: "AI 搜索与大模型产品",
+        desc: "在华为 Petal Search 与微软 Bing / M365 Copilot，推进国际化搜索、生成式搜索、模型优化与深度研究。"
+      },
+      {
+        period: "2026 – NOW",
+        title: "AI 评估与 Agent 工程",
+        desc: "聚焦企业级 AI 质量评估，并亲手构建自动化 Agent 与可复用 Skills，探索产品经理向 Product Engineer 演进。"
+      }
+    ],
+    metrics: [
+      { value: "13+ 年", label: "搜索、推荐与 AI 产品管理经验" },
+      { value: "4 家大厂", label: "微软 · 华为 · 美团 · 360" },
+      { value: "4 国团队", label: "跨国产品团队搭建与协作经验" },
+      { value: "英语 × CS", label: "英专八级（TEM-8）+ 计算机辅修" }
+    ],
+    about: {
+      kicker: "01 / ABOUT",
+      title: "人文理解人，技术解决事",
+      paragraphs: [
+        "我毕业于吉林大学英语系并辅修计算机科学。这种“语言与人文 × 计算机与系统”的交叉背景，让我过去十三年一直着迷于同一件事：<strong>如何让复杂的信息系统和智能模型，真正理解人的意图并交付可验证的价值。</strong>",
+        "从 PC 时代的综合搜索与垂类 OneBox，到生鲜零售的供需匹配与推荐系统，再到海外智能手机搜索引擎，以及如今微软的生成式搜索与 Microsoft 365 Copilot，我经历过信息获取范式的三轮迁徙。",
+        "进入 Agentic AI 时代后，我不再满足于只写需求文档。我开始在真实工作流和个人生活中亲手打造 Agent、编写可复用 Skills、设计自动化评测与校验链路——把产品判断力、品味与验收标准沉淀为可执行的系统。"
+      ],
+      pullQuote: "智能会越来越便宜，判断和担当会越来越贵。",
+      pullQuoteNote: "—— 摘自 2026 年 12 月分享《当智能不再稀缺：Agentic AI 时代，什么会变得更贵？》"
+    },
+    capabilities: [
+      {
+        index: "01",
+        title: "AI 产品战略与大模型应用",
+        desc: "覆盖推理与语言理解、模型微调策略、深度研究能力规划，以及企业级 AI 产品的增长与落地。",
+        tags: ["M365 Copilot", "LLM Fine-Tuning", "Deep Research", "Generative Search"]
+      },
+      {
+        index: "02",
+        title: "AI 效果评估与质量闭环",
+        desc: "擅长搭建科学的人工与自动化评测体系（如多评委 HERO 框架），通过 A/B 实验与反馈闭环持续驱动模型和排序迭代。",
+        tags: ["AI Evaluation", "HERO Framework", "A/B Testing", "Quality Loops"]
+      },
+      {
+        index: "03",
+        title: "搜索与推荐全链路策略",
+        desc: "精通意图理解、召回触发、相关性排序、垂类卡片（OneBox）设计与商业化，兼具消费级与国际化产品视野。",
+        tags: ["Search Ranking", "RecSys", "OneBox", "Global Marketplace"]
+      },
+      {
+        index: "04",
+        title: "AI Agent 与 Product Engineering",
+        desc: "将重复性工作抽象为确定性的 Agent 工作流与 Skill 规范，探索从 Author 到 Orchestrator 的新型人机协作范式。",
+        tags: ["Agent Workflows", "Skills / Harness", "Verification", "Product Engineering"]
+      }
+    ],
+    experience: {
+      kicker: "02 / EXPERIENCE",
+      title: "十三年产品演进轨迹",
+      lead: "从传统搜索到生成式 AI 与 Agent 系统，核心不变的是对用户意图、评测标准与商业本质的追问。",
+      roles: [
+        {
+          company: "Microsoft（微软）",
+          badge: "现任",
+          title: "Senior Product Manager · Microsoft 365 Copilot & Bing",
+          period: "2022 – 至今",
+          summary:
+            "先后参与 Bing 生成式搜索创新与 Microsoft 365 Copilot 核心 AI 能力建设，并与中美跨时区研发、算法及数据科学团队深度协作。",
+          highlights: [
+            "<strong>核心 AI 能力与语言理解：</strong> 推进上下文理解、推理表现与多语言响应质量优化，与研发及研究团队协作交付高参与度的企业级 AI 体验。",
+            "<strong>模型微调与深度研究：</strong> 制定面向场景的模型优化与评测策略，参与深度研究（Deep Research）等复杂信息综合能力建设。",
+            "<strong>AI 效果评估体系：</strong> 聚焦 AI 产品质量评估、指标体系与评测工具演进，推动从“能生成”走向“可验证、高可靠”。",
+            "<strong>Bing 生成式搜索：</strong> 主导大模型驱动的搜索体验打磨，协调排序、答案综合、时延与可用性迭代。"
+          ]
+        },
+        {
+          company: "Huawei · Petal Search（华为）",
+          badge: "国际化",
+          title: "Senior Product Manager",
+          period: "2020 – 2022",
+          summary:
+            "从零搭建并管理跨 4 个国家的 10 人国际化产品团队，负责面向全球华为手机用户的购物搜索与垂类卡片体验。",
+          highlights: [
+            "<strong>购物垂类与留存增长：</strong> 深入对标 Amazon、Shopee、Google、Bing 等本地竞品，重构首页、搜索框与商品详情页，实现用户留存提升 55%。",
+            "<strong>生态流量与商业变现：</strong> 将购物卡片拓展至华为智慧助手、日历、视频等多端入口，带来 5 倍流量增长与 2 倍收入增长。",
+            "<strong>HERO 搜索质量评估体系：</strong> 建立 Exact / Similar / Complement / Irrelevant 四级人工评测与多评委机制，减少抽样偏差并反哺排序模型训练，结合 A/B 实验推动转化率（CVR）提升 30%。"
+          ]
+        },
+        {
+          company: "Meituan · Online Grocery（美团买菜）",
+          badge: "0 → 1 建队",
+          title: "Senior Product Manager",
+          period: "2017 – 2020",
+          summary:
+            "从 0 到 1 组建搜索与推荐产品团队（搜索 3 人、推荐 4 人），支撑生鲜即时零售业务的高速增长。",
+          highlights: [
+            "<strong>核心体验与场景创新：</strong> 负责搜索结果页、智能列表与活动页设计；引入“菜谱推荐”场景，带动用户留存提升 80%。",
+            "<strong>流量与供需闭环：</strong> 协同美团主 App 入口实现 DAU 增长 200%；系统分析“无结果搜索”并联动采购补品，拉动 GMV 增长 15%。",
+            "<strong>算法协同与评测机制：</strong> 建立月度搜索评测机制，与算法团队合作将搜索转化率从 15% 提升至 35%，推荐转化率从 6% 提升至 11%。"
+          ]
+        },
+        {
+          company: "360 · Search（360 搜索）",
+          badge: "搜索起步",
+          title: "Product Manager",
+          period: "2013 – 2017",
+          summary:
+            "负责财经、汽车、医疗等核心垂类 OneBox 的战略规划、生态合作与商业化落地。",
+          highlights: [
+            "<strong>垂类生态扩张：</strong> 制定各垂类市场分析与合作路线图，接入 100+ 生态合作伙伴数据，落地 200+ 结构化 OneBox，使核心搜索体验达到行业第一梯队水准。",
+            "<strong>流量商业化：</strong> 协同商业化团队完成垂类卡片变现闭环，实现年收入 2 亿元人民币。"
+          ]
+        }
+      ],
+      education: {
+        label: "EDUCATION · 教育背景",
+        school: "吉林大学（Jilin University）",
+        degree: "英语专业学士（英语专业八级 TEM-8）· 辅修计算机科学",
+        period: "2009 – 2013"
+      }
+    },
+    thinking: {
+      kicker: "03 / THINKING & TALKS",
+      title: "核心思考与公开观点",
+      lead: "把一线构建 AI 产品与亲手搭建 Agent 的经验，提炼为可迁移的底层判断框架。",
+      featured: {
+        badge: "代表分享 · Keynote Framework",
+        date: "2026.12",
+        title: "当智能不再稀缺：Agentic AI 时代，什么会变得更贵？",
+        thesis:
+          "同等水平的 AI 使用成本正在以惊人速度通缩。经济学告诉我们：当一样资源从稀缺走向充裕，价值不会消失，而是会迁移到与它互补、却依然稀缺的环节。",
+        tabs: [
+          {
+            id: "deflation",
+            label: "01 智能通缩与互补品",
+            type: "contrast",
+            intro:
+              "PC 硬件变便宜之后，最值钱的变成了软件；当“执行型脑力”变便宜之后，真正涨价的是 AI 给不了、也替不了的互补品。",
+            leftTitle: "正在变便宜 · 执行型脑力",
+            leftTone: "is-cheap",
+            leftItems: [
+              "<strong>信息检索与总结：</strong> 查资料、读长文、整理会议纪要",
+              "<strong>初稿与常规代码：</strong> 写文档初稿、写常规脚本与原型代码",
+              "<strong>分析与出图：</strong> 常规数据计算、画图表、基础竞品整理",
+              "<strong>规则化流程：</strong> 翻译、排版、格式转换与重复性信息搬运"
+            ],
+            rightTitle: "正在变贵 · 稀缺互补品",
+            rightTone: "is-valuable",
+            rightItems: [
+              "<strong>问对问题：</strong> 选项无穷时，方向比速度更稀缺",
+              "<strong>判断与品味：</strong> 敢于取舍、敢砍需求、敢说“不”",
+              "<strong>验收与理解：</strong> 能生成不等于正确，证明不等于理解",
+              "<strong>责任与信任：</strong> 总得有人为结果签字，人最终被信任说服",
+              "<strong>私有语境与现场：</strong> 公开信息免费后，一线经验与独有数据更值钱"
+            ]
+          },
+          {
+            id: "human-value",
+            label: "02 人的四种核心价值",
+            type: "pillars",
+            intro:
+              "在“O 形环效应”下，链条里的质量是相乘的：AI 把其他环节做到 99 分，最难自动化的那一环价值反而被成倍放大。",
+            items: [
+              {
+                num: "01 / DIRECTION",
+                title: "定方向（Direction）",
+                desc: "AI 不会自己“想要”什么。选题比解题值钱——清单由人来挑，AI 负责高速攻克。"
+              },
+              {
+                num: "02 / STANDARDS",
+                title: "定标准（Standards & Taste）",
+                desc: "大模型天然收敛到统计均值（Artificial Hivemind）。什么叫“好”、什么叫“与众不同”，只能由人的标准和品味定义。"
+              },
+              {
+                num: "03 / VERIFICATION",
+                title: "做验收（Verification）",
+                desc: "生成 ≠ 正确。存在“验收悖论”：如果完全脱离一线，就会失去分辨好坏的眼睛——必须保留一块亲手干的活。"
+              },
+              {
+                num: "04 / OWNERSHIP",
+                title: "担责任（Ownership）",
+                desc: "计算机永远无法被追责，所以管理决策与最终结果永远需要真实的人来签字、担当与兑现信用。"
+              }
+            ]
+          },
+          {
+            id: "agent-manager",
+            label: "03 成为 Agent 的经理",
+            type: "modes",
+            intro:
+              "像机长使用 Autopilot 一样与 AI 协作：航线你定，关键决策你做。人机协作正在沿四个阶段演进，为不同任务匹配合适模式，而非盲目全自动。",
+            modes: [
+              { stage: "STAGE 01", name: "作者 Author", desc: "自己主导执行，AI 逐句或逐段提供辅助。" },
+              { stage: "STAGE 02", name: "编辑 Editor", desc: "AI 产出初稿，人负责审校、修改与把关。" },
+              { stage: "STAGE 03", name: "导演 Director", desc: "写清 Spec 与标准，将完整任务委托给专用 Agent。" },
+              { stage: "STAGE 04", name: "指挥 Orchestrator", desc: "设计多 Agent 并行系统，人聚焦架构与例外处理。" }
+            ],
+            habitsLabel: "Agent 经理的六件事：",
+            habitsText:
+              "定目标（明确完成标准） · 选对 Agent（平衡速度与能力） · 给足上下文（意图清晰） · 设边界（草稿与审批隔离） · 做验收（核对事实与跑 Evals） · 沉淀复用（把经验写成 Skill 与 Harness）。"
+          },
+          {
+            id: "allocation",
+            label: "04 给自己的资产配置",
+            type: "contrast",
+            intro:
+              "当智能持续通缩，每个人都可以从“能力、时间、资本”三个维度重新调仓：少押注正在贬值的，多持有越来越稀缺的。",
+            leftTitle: "做空（Short）· 正在贬值",
+            leftTone: "is-short",
+            leftItems: [
+              "<strong>刷题式答题能力：</strong> 信息给全、答案唯一、可自动判分的任务正是 AI 的绝对主场",
+              "<strong>搬运型执行：</strong> 机械搬数据、套模板、写平庸初稿",
+              "<strong>单一工具操作技巧：</strong> 具体软件按钮的半衰期正在以月计算",
+              "<strong>单一劳动收入依赖：</strong> 纯靠“人脑稀缺”定价的结构正在被改写"
+            ],
+            rightTitle: "做多（Long）· 长期增值",
+            rightTone: "is-long",
+            rightItems: [
+              "<strong>① 身体：</strong> 健康长寿是 AI 医学爆发的“认购权”，前提是健康地活到行权那天",
+              "<strong>② 头脑：</strong> 强化提问力、跨学科审美与严格的验收判断力",
+              "<strong>③ 英语：</strong> 直连全球一手信息源，消除认知与技术时差",
+              "<strong>④ 心态：</strong> 追底层能力，不追表面工具焦虑",
+              "<strong>⑤ 资本：</strong> 理性配置，持有 AI 时代的优质生产资料"
+            ],
+            footnote: "注：“做空 / 做多”为个人成长视角下的经济学比喻，不构成任何投资建议。"
+          }
+        ]
+      },
+      notes: [
+        {
+          tag: "搜索与评测方法论",
+          title: "从搜索相关性到大模型 Eval：不变的底层定律",
+          body: "十年前做搜索，我们用 SBS 和人工标注衡量召回与排序；今天做大模型与 Agent，评估体系依然是产品进步的发动机。定义清楚“什么是好答案”，比盲目堆砌功能重要十倍。"
+        },
+        {
+          tag: "零售与商业观察",
+          title: "“多快好省”背后的第一性原理",
+          body: "在生鲜零售从 0 到 1 的实战中，最深的体会是：需求侧的“多、好、省”往往先于“快”，而运营侧的降本增效决定了业态生死。产品策略必须扎根在真实供需与单位经济模型里。"
+        }
+      ]
+    },
+    projects: {
+      kicker: "04 / PROJECTS & EXPERIMENTS",
+      title: "一线动手打造的个人作品",
+      lead: "我相信“会验收的眼睛靠亲手干保住”。除了日常产品工作，我持续用代码和 Agent 解决自己真实的信息、研究与效率问题。",
+      items: [
+        {
+          kind: "Chrome Extension · Manifest V3",
+          status: "个人自用迭代中",
+          title: "Feed 净化器（Feed Purifier v2.1）",
+          desc: "面向知乎、小红书与脉脉的高纯度信息流过滤插件。自动拦截娱乐八卦、情绪对立与低质水帖，精准保留哲学、经济、历史、地理、AI、美股、科技职场与实用旅行内容，守护注意力主权。",
+          tags: ["JavaScript", "Chrome MV3", "Rule Engine", "Information Diet"]
+        },
+        {
+          kind: "Autonomous AI Workflow",
+          status: "自动化运行",
+          title: "美股每日情报与独立投研 Agent",
+          desc: "融合行情数据抓取、多源 RSS/视频信号聚合与确定性校验脚本的每日晨报系统。坚持“可证伪假设”与底层事实核验，把原本耗时数小时的跨源研读压缩为高信噪比决策简报。",
+          tags: ["Python", "AI Agent", "Data Validation", "Equity Research"]
+        },
+        {
+          kind: "Product Engineering Practice",
+          status: "持续沉淀",
+          title: "PM 自动化工作流与 Skills 工具箱",
+          desc: "围绕产品经理高频场景（信息分诊、数据周报生成、文档解析、深度调研）构建模块化 Skill 体系，用确定性脚本负责数据核验与排版，用大模型负责推理与综合，大幅降低重复劳动。",
+          tags: ["Agent Skills", "Deterministic QA", "Workflow Automation", "Prompt Engineering"]
+        },
+        {
+          kind: "Domain Playbook · 100+ Slides",
+          status: "系统总结",
+          title: "《搜索与推荐策略实战方法论》",
+          desc: "横跨综合搜索、生鲜电商与国际化搜索引擎的系统性复盘，涵盖 OneBox 垂类生态、意图触发、排序特征、HERO 评测闭环以及新零售业态演进思考。",
+          tags: ["Search Strategy", "RecSys", "HERO Eval", "Product Architecture"]
+        }
+      ]
+    },
+    beyond: {
+      kicker: "05 / BEYOND WORK",
+      title: "工作之外的兴趣地图",
+      lead: "计算机只是工具，对人、历史、经济与世界运转规律的理解，才是做好产品的灵魂。",
+      items: [
+        {
+          icon: "01",
+          title: "全球科技与美股研究",
+          desc: "长期跟踪 AI 基础设施、半导体产业链与互联网平台商业模式，用财报分析与第一性原理审视技术浪潮如何兑现为商业价值。"
+        },
+        {
+          icon: "02",
+          title: "历史、哲学与人文地理",
+          desc: "偏爱近代史、经济史、哲学与地缘地理阅读。在长周期的历史尺度里观察技术变迁，往往能过滤掉当下的短期噪音。"
+        },
+        {
+          icon: "03",
+          title: "高信噪比的信息洁癖",
+          desc: "坚持中英双语一手信息获取，警惕算法茧房与情绪化内容，甚至专门写浏览器插件来净化日常阅读环境。"
+        },
+        {
+          icon: "04",
+          title: "跨文化视野与理性旅行",
+          desc: "带过跨 4 国的国际化团队，喜欢结合历史地理做扎实攻略，去不同城市和文化现场亲眼观察真实世界。"
+        }
+      ]
+    },
+    contact: {
+      kicker: "06 / CONTACT",
+      title: "欢迎同频交流",
+      lead: "如果你对 AI 产品、大模型评估、Agent 落地实践，或者搜索推荐与科技趋势有共鸣，欢迎随时来信。真诚的思考碰撞永远值得花时间。",
+      topicsLabel: "乐于探讨的话题",
+      topics: [
+        "AI 产品管理、大模型落地与效果评估体系",
+        "AI Agent 工作流、Skills 沉淀与 Product Engineering 实战",
+        "搜索、推荐与跨国互联网产品策略",
+        "行业分享、团队提效交流与长期主义科技观察"
+      ],
+      emailLabel: "Personal Email",
+      copyText: "复制邮箱",
+      copiedToast: "已复制邮箱地址：",
+      githubLabel: "GitHub",
+      visitText: "访问主页 ↗",
+      location: "常驻中国 · 苏州 ｜ 可用中文 / English 交流"
+    },
+    footer: {
+      copy: "© 2026 曾路 (Steven Zeng). All rights reserved.",
+      tagline: "Search → AI Products → AI Agents",
+      backTop: "回到顶部 ↑"
+    }
+  },
+
+  en: {
+    pageTitle: "Steven Zeng (曾路) — AI Product Manager & Agent Builder",
+    brandName: "Steven Zeng · 曾路",
+    nav: {
+      about: "About",
+      experience: "Experience",
+      thinking: "Thinking",
+      projects: "Projects",
+      beyond: "Beyond",
+      contact: "Contact"
+    },
+    hero: {
+      status: "Suzhou, China · Senior PM @ Microsoft",
+      role: "Microsoft 365 Copilot · Search & RecSys · AI Evaluation · Agent Builder",
+      headline: "Building high-conviction AI products at the intersection of Search, LLMs, and AI Agents.",
+      subhead:
+        "I'm Steven Zeng (曾路), a product leader with 13+ years of experience across Microsoft, Huawei, Meituan, and 360. Today I work on core AI capabilities and evaluation for Microsoft 365 Copilot—and hands-on, I build AI agents and reusable skills to explore how product management evolves when intelligence becomes abundant.",
+      ctaPrimary: "Read My Thinking",
+      ctaSecondary: "Explore Career Arc",
+      ctaContact: "Get in Touch"
+    },
+    arc: [
+      {
+        period: "2013 – 2020",
+        title: "Search & RecSys Foundations",
+        desc: "Led vertical search, ecosystem monetization, and 0→1 search & recommendation teams at 360 Search and Meituan."
+      },
+      {
+        period: "2020 – 2025",
+        title: "AI Search & Foundation Models",
+        desc: "Built global search products at Huawei Petal Search and shipped generative search, fine-tuning, and deep research at Microsoft."
+      },
+      {
+        period: "2026 – NOW",
+        title: "AI Eval & Product Engineering",
+        desc: "Focusing on enterprise AI quality evaluation while building real agents and deterministic workflows in daily practice."
+      }
+    ],
+    metrics: [
+      { value: "13+ Yrs", label: "Search, RecSys & AI Product Leadership" },
+      { value: "4 Eras", label: "Microsoft · Huawei · Meituan · 360" },
+      { value: "4 Countries", label: "Multinational PM Team Leadership" },
+      { value: "EN × CS", label: "English (TEM-8) + CS Minor" }
+    ],
+    about: {
+      kicker: "01 / ABOUT",
+      title: "Humanities for understanding people; systems for solving problems.",
+      paragraphs: [
+        "I graduated from Jilin University with a B.A. in English (TEM-8) and a Minor in Computer Science. That bridge between human language and computing systems has shaped my entire 13-year career around one enduring question: <strong>how do we make intelligent systems genuinely understand human intent and deliver verifiable value?</strong>",
+        "Across three technology waves—from PC vertical search and OneBox ecosystems, to real-time retail discovery, to global mobile search, and now generative AI and Microsoft 365 Copilot—I've focused on the craft where user experience, relevance algorithms, and business fundamentals meet.",
+        "In the Agentic AI era, writing specs alone is no longer enough. I actively build custom agents, reusable skills, and deterministic verification pipelines—encoding product taste, standards, and judgment directly into software."
+      ],
+      pullQuote: "Intelligence will keep getting cheaper. Judgment and ownership will keep getting more expensive.",
+      pullQuoteNote: "— From my December 2026 talk, \"When Intelligence Is No Longer Scarce\""
+    },
+    capabilities: [
+      {
+        index: "01",
+        title: "AI Product Strategy & LLMs",
+        desc: "Leading reasoning & language understanding, targeted fine-tuning strategies, deep research synthesis, and enterprise AI adoption.",
+        tags: ["M365 Copilot", "LLM Fine-Tuning", "Deep Research", "Generative Search"]
+      },
+      {
+        index: "02",
+        title: "AI Evaluation & Quality Loops",
+        desc: "Designing rigorous human and automated evaluation programs (including multi-judge HERO frameworks) and A/B experiments that drive steady model gains.",
+        tags: ["AI Evaluation", "HERO Framework", "A/B Testing", "Reliability"]
+      },
+      {
+        index: "03",
+        title: "End-to-End Search & RecSys",
+        desc: "Deep mastery of query understanding, triggering, ranking, vertical answer cards (OneBoxes), and global marketplace growth.",
+        tags: ["Search Ranking", "RecSys", "OneBox", "Global Markets"]
+      },
+      {
+        index: "04",
+        title: "AI Agents & Product Engineering",
+        desc: "Turning repetitive workflows into reliable agent pipelines and reusable Skills, navigating the shift from Author to Orchestrator.",
+        tags: ["Agent Workflows", "Skills / Harness", "Verification", "Product Engineering"]
+      }
+    ],
+    experience: {
+      kicker: "02 / EXPERIENCE",
+      title: "13-Year Product Evolution",
+      lead: "From classic web search to generative AI and agentic systems—grounded in user intent, measurement rigor, and measurable impact.",
+      roles: [
+        {
+          company: "Microsoft",
+          badge: "Current",
+          title: "Senior Product Manager · Microsoft 365 Copilot & Bing",
+          period: "2022 – Present",
+          summary:
+            "Driving core AI capabilities and quality evaluation for Microsoft 365 Copilot, following earlier work on Bing's LLM-powered generative search experiences across US–China teams.",
+          highlights: [
+            "<strong>Reasoning & Language Understanding:</strong> Led initiatives enhancing contextual comprehension, response relevance, and multilingual quality across Microsoft 365.",
+            "<strong>Model Optimization & Deep Research:</strong> Defined fine-tuning and evaluation strategies with ML engineers and contributed to advanced deep-research synthesis capabilities.",
+            "<strong>AI Quality & Evaluation:</strong> Focused on evaluation metrics, tooling, and systematic quality loops to make enterprise AI outputs measurably reliable.",
+            "<strong>Bing Generative Search:</strong> Shaped LLM-driven search experiences, iterating on ranking, answer synthesis, latency, and coherence with engineering and design."
+          ]
+        },
+        {
+          company: "Huawei · Petal Search",
+          badge: "Global",
+          title: "Senior Product Manager",
+          period: "2020 – 2022",
+          summary:
+            "Built and led a 10-person multinational product team across 4 countries to launch shopping search and vertical answer experiences globally.",
+          highlights: [
+            "<strong>Shopping Vertical & Retention:</strong> Benchmarked regional leaders (Amazon, Shopee, Google, Bing) and iteratively redesigned homepage, search, and PDP flows, lifting user retention by 55%.",
+            "<strong>Ecosystem Distribution:</strong> Expanded shopping entry points across Huawei Assistant, Calendar, and Video, delivering 5x traffic growth and 2x revenue.",
+            "<strong>HERO Relevance Evaluation:</strong> Created a multi-judge human evaluation framework (Exact / Similar / Complement / Irrelevant) feeding directly back into ranking models, driving a 30% CVR uplift."
+          ]
+        },
+        {
+          company: "Meituan · Online Grocery",
+          badge: "0 → 1 Team",
+          title: "Senior Product Manager",
+          period: "2017 – 2020",
+          summary:
+            "Built the Search & Recommendation product team from 0 to 1 (7 PMs across search and recsys) for Meituan's rapid-growth grocery business.",
+          highlights: [
+            "<strong>Discovery & Recipe Innovation:</strong> Designed core search, smart listing, and campaign experiences; launched recipe-based recommendations that lifted user retention by 80%.",
+            "<strong>Growth & Supply Loop:</strong> Integrated Meituan super-app entry points (+200% DAU) and partnered with procurement to resolve \"no-result\" queries (+15% GMV).",
+            "<strong>Ranking & Conversion Impact:</strong> Institutionalized monthly search evaluations and partnered with ML teams to raise search CVR from 15% to 35% and recommendation CVR from 6% to 11%."
+          ]
+        },
+        {
+          company: "360 · Search",
+          badge: "Foundation",
+          title: "Product Manager",
+          period: "2013 – 2017",
+          summary:
+            "Owned OneBox vertical search strategy (finance, auto, healthcare, etc.) spanning business planning, partner ecosystem, and monetization.",
+          highlights: [
+            "<strong>Vertical Ecosystem Scale:</strong> Partnered with 100+ data providers to launch 200+ structured OneBoxes, closing the user-experience gap with leading competitors.",
+            "<strong>Commercialization:</strong> Collaborated with monetization teams to build vertical traffic revenue reaching 200M RMB annually."
+          ]
+        }
+      ],
+      education: {
+        label: "EDUCATION",
+        school: "Jilin University (吉林大学)",
+        degree: "B.A. in English (TEM-8) · Minor in Computer Science",
+        period: "2009 – 2013"
+      }
+    },
+    thinking: {
+      kicker: "03 / THINKING & TALKS",
+      title: "Ideas & Frameworks",
+      lead: "Distilling first-hand lessons from building AI products and real-world agent workflows into durable mental models.",
+      featured: {
+        badge: "Featured Talk · Keynote",
+        date: "Dec 2026",
+        title: "When Intelligence Is No Longer Scarce: What Gets More Expensive in the Agentic AI Era?",
+        thesis:
+          "The cost of equivalent AI intelligence is deflating at an unprecedented pace. Basic economics tells us that when a scarce input becomes abundant, value doesn't vanish—it migrates to its scarce complements.",
+        tabs: [
+          {
+            id: "deflation",
+            label: "01 Intelligence Deflation",
+            type: "contrast",
+            intro:
+              "When PC hardware became cheap, software captured the value. As execution-heavy cognitive labor commoditizes, the complements AI cannot supply become far more valuable.",
+            leftTitle: "Getting Cheaper · Execution Labor",
+            leftTone: "is-cheap",
+            leftItems: [
+              "<strong>Lookup & Summarization:</strong> Gathering references, condensing long texts, meeting notes",
+              "<strong>First Drafts & Routine Code:</strong> Boilerplate specs, standard scripts, rapid UI prototypes",
+              "<strong>Routine Analysis:</strong> Basic charting, standard calculations, initial desk research",
+              "<strong>Rule-Based Workflows:</strong> Translation, formatting, and repetitive data shuttling"
+            ],
+            rightTitle: "Getting More Expensive · Scarce Complements",
+            rightTone: "is-valuable",
+            rightItems: [
+              "<strong>Asking the Right Questions:</strong> When options are infinite, direction beats speed",
+              "<strong>Taste & Judgment:</strong> Knowing what to cut, when to say no, and what \"good\" feels like",
+              "<strong>Verification & Understanding:</strong> Generation is not correctness; proof is not comprehension",
+              "<strong>Ownership & Trust:</strong> Someone must sign their name; humans are still persuaded by humans",
+              "<strong>Proprietary Context:</strong> As public info hits zero cost, lived context and private data appreciate"
+            ]
+          },
+          {
+            id: "human-value",
+            label: "02 Four Human Values",
+            type: "pillars",
+            intro:
+              "Under the O-Ring effect, quality across a workflow multiplies rather than adds: the stronger AI gets at 90% of the chain, the more valuable the hardest-to-automate human links become.",
+            items: [
+              {
+                num: "01 / DIRECTION",
+                title: "Direction",
+                desc: "AI doesn't originate desire or intent. Choosing which problems are worth solving is more valuable than brute-forcing answers."
+              },
+              {
+                num: "02 / STANDARDS",
+                title: "Standards & Taste",
+                desc: "Models naturally converge toward consensus (\"Artificial Hivemind\"). Distinction, editorial voice, and high bars still come from humans."
+              },
+              {
+                num: "03 / VERIFICATION",
+                title: "Verification",
+                desc: "Generation ≠ truth. To beat the Verification Paradox, keep a slice of hands-on craft so you never lose the eye to tell right from subtly wrong."
+              },
+              {
+                num: "04 / OWNERSHIP",
+                title: "Ownership",
+                desc: "A computer can never be held accountable. Real humans must still stand behind decisions, risks, and customer trust."
+              }
+            ]
+          },
+          {
+            id: "agent-manager",
+            label: "03 Managing Agents",
+            type: "modes",
+            intro:
+              "Collaborate with AI like a pilot using Autopilot: you choose the route and own critical decisions. Match each task to the right mode rather than over-automating everything.",
+            modes: [
+              { stage: "STAGE 01", name: "Author", desc: "You drive directly; AI assists line by line or paragraph by paragraph." },
+              { stage: "STAGE 02", name: "Editor", desc: "AI produces the first draft; you critique, refine, and approve." },
+              { stage: "STAGE 03", name: "Director", desc: "You author clear specs and standards; a dedicated agent executes end-to-end." },
+              { stage: "STAGE 04", name: "Orchestrator", desc: "Multiple agents run in parallel; you design the system and handle exceptions." }
+            ],
+            habitsLabel: "Six habits of an Agent Manager:",
+            habitsText:
+              "Define Done · Pick the Right Agent · Provide Rich Context · Set Guardrails · Verify Rigorously (facts & evals) · Codify Taste into Reusable Skills."
+          },
+          {
+            id: "allocation",
+            label: "04 Personal Asset Allocation",
+            type: "contrast",
+            intro:
+              "When intelligence deflates, rebalance your personal portfolio across capability, time, and capital—reduce exposure to depreciating skills and go long on appreciating assets.",
+            leftTitle: "Short · Depreciating Assets",
+            leftTone: "is-short",
+            leftItems: [
+              "<strong>Rote Exam-Taking:</strong> Closed-world problems with one right answer are AI's home turf",
+              "<strong>Copy-Paste Execution:</strong> Moving data, filling templates, writing generic drafts",
+              "<strong>Tool-Specific Tricks:</strong> UI button proficiency now has a half-life measured in months",
+              "<strong>Single-Wage Dependency:</strong> Relying purely on human cognitive scarcity for income"
+            ],
+            rightTitle: "Long · Appreciating Assets",
+            rightTone: "is-long",
+            rightItems: [
+              "<strong>1. Body:</strong> Longevity is a call option on AI medicine—stay healthy to exercise it",
+              "<strong>2. Mind:</strong> Sharpen problem framing, taste, and rigorous verification",
+              "<strong>3. English:</strong> Direct access to global first-hand ideas with zero translation lag",
+              "<strong>4. Mindset:</strong> Chase foundational capabilities, not fleeting tool hype",
+              "<strong>5. Capital:</strong> Thoughtfully own productive assets of the AI era"
+            ],
+            footnote: "Note: \"Short / Long\" is a personal strategy metaphor, not financial or investment advice."
+          }
+        ]
+      },
+      notes: [
+        {
+          tag: "Search & Evaluation",
+          title: "From Search Relevance to LLM Evals: The Enduring Invariants",
+          body: "Ten years ago in web search, SBS comparisons and human judges guided recall and ranking. Today with LLMs and Agents, evaluation remains the real flywheel: defining \"what good looks like\" matters far more than shipping flashy demos."
+        },
+        {
+          tag: "Retail & Business First Principles",
+          title: "Selection, Quality, Price, and Speed in Consumer Products",
+          body: "Building grocery discovery from 0 to 1 taught me that supply-side economics and core user value (selection, quality, price) ultimately outweigh surface polish. Great product strategy always respects unit economics."
+        }
+      ]
+    },
+    projects: {
+      kicker: "04 / PROJECTS & EXPERIMENTS",
+      title: "Things I Build Hands-On",
+      lead: "You keep a sharp verification eye by building for real. Alongside my day job, I craft small tools and agent workflows for my own information diet, research, and productivity.",
+      items: [
+        {
+          kind: "Chrome Extension · Manifest V3",
+          status: "Active Personal Tool",
+          title: "Feed Purifier v2.1 (Feed 净化器)",
+          desc: "A high-precision Chrome extension for Zhihu, Xiaohongshu, and Maimai that filters out rage-bait, gossip, and low-signal noise while preserving philosophy, economics, history, geography, AI, US equities, tech careers, and practical travel notes.",
+          tags: ["JavaScript", "Chrome MV3", "Rule Engine", "Attention Hygiene"]
+        },
+        {
+          kind: "Autonomous AI Workflow",
+          status: "Automated Daily",
+          title: "US Equity Daily Briefing Agent",
+          desc: "An automated morning market intelligence workflow uniting structured financial data, multi-source RSS/video synthesis, falsifiable investment hypotheses, and deterministic ground-truth validation scripts.",
+          tags: ["Python", "AI Agent", "Ground-Truth QA", "Market Research"]
+        },
+        {
+          kind: "Product Engineering Practice",
+          status: "Ongoing",
+          title: "PM Agentic Workflows & Skills Suite",
+          desc: "A modular library of reusable Skills covering daily triage, automated reporting, document parsing, and deep research—pairing deterministic scripts for verification with LLMs for reasoning and synthesis.",
+          tags: ["Agent Skills", "Deterministic Eval", "Workflow Automation", "Prompt Craft"]
+        },
+        {
+          kind: "Domain Playbook · 100+ Slides",
+          status: "Reference Deck",
+          title: "Search & Recommendation Strategy Playbook",
+          desc: "A comprehensive methodology distilled from 360 Search, Meituan, and Huawei Petal Search—covering vertical OneBox ecosystems, triggering & ranking levers, HERO evaluation, and retail business models.",
+          tags: ["Search Strategy", "RecSys", "HERO Eval", "Product Architecture"]
+        }
+      ]
+    },
+    beyond: {
+      kicker: "05 / BEYOND WORK",
+      title: "Curiosities Outside the Day Job",
+      lead: "Computing is the tool; understanding humanity, history, economics, and how the world actually works is the soul of product craft.",
+      items: [
+        {
+          icon: "01",
+          title: "Global Tech & US Equity Research",
+          desc: "Tracking AI infrastructure, semiconductors, and platform economics through primary earnings reports and first-principles thesis testing."
+        },
+        {
+          icon: "02",
+          title: "History, Philosophy & Geography",
+          desc: "Avid reader of modern history, economic history, philosophy, and geopolitics—zooming out to multi-decade cycles helps separate real structural shifts from daily noise."
+        },
+        {
+          icon: "03",
+          title: "High-Signal Information Diet",
+          desc: "Committed to bilingual first-hand reading and algorithmic hygiene—going as far as writing my own browser extension to protect focus."
+        },
+        {
+          icon: "04",
+          title: "Global Perspective & Thoughtful Travel",
+          desc: "Having led product teams across 4 countries, I enjoy grounding travel in history and geography to see cultures and cities up close."
+        }
+      ]
+    },
+    contact: {
+      kicker: "06 / CONTACT",
+      title: "Let's Connect",
+      lead: "If you're thinking about AI products, LLM evaluation, agent workflows, search & recommendation, or long-term tech shifts, I'd love to hear from you.",
+      topicsLabel: "Topics I Enjoy Discussing",
+      topics: [
+        "AI Product Management, LLM Capabilities & Evaluation Frameworks",
+        "AI Agents, Reusable Skills & Product Engineering Workflows",
+        "Search, Recommendation & Cross-Border Product Strategy",
+        "Tech Talks, Peer Exchanges & Long-Term Industry Observations"
+      ],
+      emailLabel: "Personal Email",
+      copyText: "Copy Email",
+      copiedToast: "Copied to clipboard: ",
+      githubLabel: "GitHub",
+      visitText: "Visit Profile ↗",
+      location: "Based in Suzhou, China · Fluent in Chinese & English"
+    },
+    footer: {
+      copy: "© 2026 Steven Zeng (曾路). All rights reserved.",
+      tagline: "Search → AI Products → AI Agents",
+      backTop: "Back to top ↑"
+    }
+  }
+};
+
+  </script>
+  <script>
+
+(function () {
+  var CONTENT = window.SITE_CONTENT;
+  if (!CONTENT) return;
+
+  var state = { lang: "zh" };
+  try {
+    var savedLang = localStorage.getItem("sz-lang");
+    if (savedLang === "en" || savedLang === "zh") state.lang = savedLang;
+  } catch (e) {}
+
+  function getByPath(obj, path) {
+    return path.split(".").reduce(function (acc, k) {
+      return acc && acc[k] !== undefined ? acc[k] : "";
+    }, obj);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function showToast(msg) {
+    var toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function () { toast.hidden = true; }, 2400);
+  }
+
+  function renderTabBody(tab) {
+    var html = '<p class="tab-intro">' + escapeHtml(tab.intro) + "</p>";
+    if (tab.type === "contrast") {
+      var leftList = tab.leftItems.map(function (i) { return "<li>" + i + "</li>"; }).join("");
+      var rightList = tab.rightItems.map(function (i) { return "<li>" + i + "</li>"; }).join("");
+      html +=
+        '<div class="contrast-grid">' +
+          '<div class="contrast-box ' + escapeHtml(tab.leftTone) + '"><h4 class="contrast-heading">' + escapeHtml(tab.leftTitle) + '</h4><ul class="contrast-list">' + leftList + "</ul></div>" +
+          '<div class="contrast-box ' + escapeHtml(tab.rightTone) + '"><h4 class="contrast-heading">' + escapeHtml(tab.rightTitle) + '</h4><ul class="contrast-list">' + rightList + "</ul></div>" +
+        "</div>";
+      if (tab.footnote) html += '<p class="tab-footnote">' + escapeHtml(tab.footnote) + "</p>";
+    } else if (tab.type === "pillars") {
+      html += '<div class="pillars-grid">' + tab.items.map(function (p) {
+        return '<div class="pillar-card"><span class="pillar-num">' + escapeHtml(p.num) + '</span><h4 class="pillar-title">' + escapeHtml(p.title) + '</h4><p class="pillar-desc">' + escapeHtml(p.desc) + "</p></div>";
+      }).join("") + "</div>";
+    } else if (tab.type === "modes") {
+      html += '<div class="modes-grid">' + tab.modes.map(function (m) {
+        return '<div class="mode-card"><span class="mode-stage">' + escapeHtml(m.stage) + '</span><h4 class="mode-name">' + escapeHtml(m.name) + '</h4><p class="mode-desc">' + escapeHtml(m.desc) + "</p></div>";
+      }).join("") + '</div><div class="habits-strip"><strong>' + escapeHtml(tab.habitsLabel) + "</strong> " + escapeHtml(tab.habitsText) + "</div>";
+    }
+    return html;
+  }
+
+  function bindCopyEmail(dict) {
+    var copyBtn = document.getElementById("copy-email-btn");
+    if (!copyBtn) return;
+    copyBtn.onclick = function () {
+      var text = CONTENT.contactConfig.email;
+      function fallbackCopy() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(dict.contact.copiedToast + text);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast(dict.contact.copiedToast + text);
+        }).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    };
+  }
+
+  function renderAll() {
+    var dict = CONTENT[state.lang];
+    document.title = dict.pageTitle;
+    document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var val = getByPath(dict, el.getAttribute("data-i18n"));
+      if (typeof val === "string") el.textContent = val;
+    });
+
+    var langLabel = document.getElementById("lang-label");
+    if (langLabel) langLabel.textContent = state.lang === "zh" ? "EN" : "中";
+
+    var arc = document.getElementById("arc-strip");
+    if (arc) {
+      arc.innerHTML = dict.arc.map(function (s) {
+        return '<div class="arc-step"><span class="arc-period">' + escapeHtml(s.period) + '</span><h3 class="arc-title">' + escapeHtml(s.title) + '</h3><p class="arc-desc">' + escapeHtml(s.desc) + "</p></div>";
+      }).join("");
+    }
+
+    var metrics = document.getElementById("metrics-grid");
+    if (metrics) {
+      metrics.innerHTML = dict.metrics.map(function (m) {
+        return '<div class="metric-item"><div class="metric-value">' + escapeHtml(m.value) + '</div><div class="metric-label">' + escapeHtml(m.label) + "</div></div>";
+      }).join("");
+    }
+
+    var narrative = document.getElementById("about-narrative");
+    if (narrative) {
+      narrative.innerHTML = dict.about.paragraphs.map(function (p) { return "<p>" + p + "</p>"; }).join("");
+    }
+
+    var capGrid = document.getElementById("capabilities-grid");
+    if (capGrid) {
+      capGrid.innerHTML = dict.capabilities.map(function (c) {
+        return '<div class="capability-card reveal"><span class="capability-index">' + escapeHtml(c.index) + '</span><h3 class="capability-title">' + escapeHtml(c.title) + '</h3><p class="capability-desc">' + escapeHtml(c.desc) + '</p><div class="chip-row">' + c.tags.map(function (t) { return '<span class="chip">' + escapeHtml(t) + "</span>"; }).join("") + "</div></div>";
+      }).join("");
+    }
+
+    var timeline = document.getElementById("timeline");
+    if (timeline) {
+      timeline.innerHTML = dict.experience.roles.map(function (r) {
+        return '<article class="role-card reveal"><div class="role-card-head"><div><div class="role-company-row"><h3 class="role-company">' + escapeHtml(r.company) + '</h3><span class="role-badge">' + escapeHtml(r.badge) + '</span></div><p class="role-title">' + escapeHtml(r.title) + '</p></div><span class="role-period">' + escapeHtml(r.period) + '</span></div><p class="role-summary">' + escapeHtml(r.summary) + '</p><ul class="role-highlights">' + r.highlights.map(function (h) { return "<li>" + h + "</li>"; }).join("") + "</ul></article>";
+      }).join("");
+    }
+
+    var edu = document.getElementById("education-card");
+    if (edu) {
+      var e = dict.experience.education;
+      edu.innerHTML = '<div><span class="edu-label">' + escapeHtml(e.label) + '</span><h3 class="edu-school">' + escapeHtml(e.school) + '</h3><p class="edu-degree">' + escapeHtml(e.degree) + '</p></div><span class="edu-period">' + escapeHtml(e.period) + "</span>";
+    }
+
+    var tabs = dict.thinking.featured.tabs;
+    tabs.forEach(function (t, idx) {
+      var lbl = document.querySelector('#thinking-tabs label[data-tab-idx="' + idx + '"]');
+      if (lbl) lbl.textContent = t.label;
+      var pnl = document.querySelector('#thinking-panels .tab-panel-item[data-panel-idx="' + idx + '"]');
+      if (pnl) pnl.innerHTML = renderTabBody(t);
+    });
+
+    var notesGrid = document.getElementById("notes-grid");
+    if (notesGrid) {
+      notesGrid.innerHTML = dict.thinking.notes.map(function (n) {
+        return '<article class="note-card reveal"><span class="tag tag-amber">' + escapeHtml(n.tag) + "</span><h4>" + escapeHtml(n.title) + "</h4><p>" + escapeHtml(n.body) + "</p></article>";
+      }).join("");
+    }
+
+    var projGrid = document.getElementById("projects-grid");
+    if (projGrid) {
+      projGrid.innerHTML = dict.projects.items.map(function (p) {
+        return '<article class="project-card reveal"><div><div class="project-top"><span class="project-kind">' + escapeHtml(p.kind) + '</span><span class="project-status">' + escapeHtml(p.status) + '</span></div><h3 class="project-title">' + escapeHtml(p.title) + '</h3><p class="project-desc">' + escapeHtml(p.desc) + '</p></div><div class="chip-row">' + p.tags.map(function (t) { return '<span class="chip">' + escapeHtml(t) + "</span>"; }).join("") + "</div></article>";
+      }).join("");
+    }
+
+    var beyondGrid = document.getElementById("beyond-grid");
+    if (beyondGrid) {
+      beyondGrid.innerHTML = dict.beyond.items.map(function (b) {
+        return '<article class="beyond-card reveal"><span class="beyond-icon">' + escapeHtml(b.icon) + '</span><h3 class="beyond-title">' + escapeHtml(b.title) + '</h3><p class="beyond-desc">' + escapeHtml(b.desc) + "</p></article>";
+      }).join("");
+    }
+
+    var topicsList = document.getElementById("topics-list");
+    if (topicsList) {
+      topicsList.innerHTML = dict.contact.topics.map(function (t) { return "<li>" + escapeHtml(t) + "</li>"; }).join("");
+    }
+
+    var linksWrap = document.getElementById("contact-links");
+    if (linksWrap) {
+      var cfg = CONTENT.contactConfig;
+      var items = [
+        '<div class="contact-item"><a href="mailto:' + escapeHtml(cfg.email) + '"><span class="contact-item-label">' + escapeHtml(dict.contact.emailLabel) + '</span><span class="contact-item-value">' + escapeHtml(cfg.email) + '</span></a><button type="button" class="contact-action-pill" id="copy-email-btn">' + escapeHtml(dict.contact.copyText) + "</button></div>"
+      ];
+      if (cfg.githubUrl) {
+        items.push('<a class="contact-item" href="' + escapeHtml(cfg.githubUrl) + '" target="_blank" rel="noopener noreferrer"><span><span class="contact-item-label">' + escapeHtml(dict.contact.githubLabel) + '</span><span class="contact-item-value">' + escapeHtml(cfg.githubHandle) + '</span></span><span class="contact-action-pill">' + escapeHtml(dict.contact.visitText) + "</span></a>");
+      }
+      if (cfg.linkedinUrl) {
+        items.push('<a class="contact-item" href="' + escapeHtml(cfg.linkedinUrl) + '" target="_blank" rel="noopener noreferrer"><span><span class="contact-item-label">LinkedIn</span><span class="contact-item-value">' + escapeHtml(cfg.linkedinUrl.replace(/^https?:\/\//, "")) + '</span></span><span class="contact-action-pill">' + escapeHtml(dict.contact.visitText) + "</span></a>");
+      }
+      if (cfg.xUrl) {
+        items.push('<a class="contact-item" href="' + escapeHtml(cfg.xUrl) + '" target="_blank" rel="noopener noreferrer"><span><span class="contact-item-label">X / Twitter</span><span class="contact-item-value">' + escapeHtml(cfg.xUrl.replace(/^https?:\/\//, "")) + '</span></span><span class="contact-action-pill">' + escapeHtml(dict.contact.visitText) + "</span></a>");
+      }
+      linksWrap.innerHTML = items.join("");
+      bindCopyEmail(dict);
+    }
+  }
+
+  var langToggle = document.getElementById("lang-toggle");
+  if (langToggle) {
+    langToggle.addEventListener("click", function () {
+      state.lang = state.lang === "zh" ? "en" : "zh";
+      try { localStorage.setItem("sz-lang", state.lang); } catch (e) {}
+      renderAll();
+    });
+  }
+
+  var themeToggle = document.getElementById("theme-toggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var cur = document.documentElement.getAttribute("data-theme") || "light";
+      var next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("sz-theme", next); } catch (e) {}
+    });
+  }
+
+  var menuToggle = document.getElementById("menu-toggle");
+  var drawer = document.getElementById("mobile-drawer");
+  if (menuToggle && drawer) {
+    menuToggle.addEventListener("click", function () {
+      var open = !drawer.hidden;
+      drawer.hidden = open;
+      menuToggle.setAttribute("aria-expanded", String(!open));
+    });
+    drawer.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        drawer.hidden = true;
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  var sections = document.querySelectorAll("main section[id]");
+  var navLinks = document.querySelectorAll(".nav-link[data-section]");
+  if ("IntersectionObserver" in window && sections.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.getAttribute("id");
+          navLinks.forEach(function (l) { l.classList.toggle("is-active", l.getAttribute("data-section") === id); });
+        }
+      });
+    }, { rootMargin: "-30% 0px -58% 0px" });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  if (state.lang !== "zh") {
+    renderAll();
+  } else {
+    bindCopyEmail(CONTENT.zh);
+  }
+})();
+
+  </script>
+</body>
+</html>
